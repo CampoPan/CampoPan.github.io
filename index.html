@@ -369,34 +369,23 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-stone-900">Update Store Prices / Host Knowledge Base</h3>
-              <p class="text-xs text-stone-500">Add exact product prices, Instagram link, or new promos anytime so the AI Host always stays current.</p>
-            </div>
-            <button id="exportHtmlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-white hover:bg-stone-50">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export index.html
-            </button>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h3 class="font-serif text-xl font-bold text-stone-900">Contacto Directo</h3>
+          <p class="text-xs sm:text-sm text-stone-600">¿Tienes dudas sobre fechas, descuentos de diciembre o pedidos especiales? Escríbenos directo:</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://wa.me/523318819900" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              WhatsApp 33 1881 9900
+            </a>
+            <a href="https://www.instagram.com/campo_pan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-stone-300 hover:bg-earth-100 text-stone-800 shadow-sm">
+              <i data-lucide="instagram" class="w-4 h-4 text-pink-600"></i>
+              @campo_pan
+            </a>
+            <a href="mailto:admincampopan@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-stone-300 hover:bg-earth-100 text-stone-800 shadow-sm">
+              <i data-lucide="mail" class="w-4 h-4 text-moss-700"></i>
+              admincampopan@gmail.com
+            </a>
           </div>
-          <textarea id="kbTextarea" rows="7" class="w-full p-3 rounded-xl text-xs font-mono border border-stone-300 bg-stone-50"></textarea>
-          <button id="saveKbBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-moss-700 hover:bg-moss-600 text-white">Save Changes</button>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="webhook" class="w-4 h-4 text-moss-700"></i>
-            <h3 class="font-bold text-stone-900">Google Sheets, Calendar &amp; Phone Alerts (Opcional)</h3>
-          </div>
-          <p class="text-xs text-stone-600 leading-relaxed">
-            Pega la URL de tu <strong>Google Apps Script Web App</strong> para que cada reservación, pedido de tienda y aviso de llegada se guarde en Google Sheets, cree el evento en Google Calendar y envíe alertas al celular del dueño (Email / ntfy).
-          </p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg text-xs font-mono border border-stone-300 bg-stone-50" />
-            <button id="saveWebhookBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-moss-700 hover:bg-moss-600 text-white shrink-0">Guardar URL</button>
-            <button id="testWebhookBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 shrink-0">Probar alerta</button>
-          </div>
-          <p id="webhookStatus" class="text-[11px] text-stone-500">Estado: sin conectar (los datos se guardan solo localmente y se envían por WhatsApp).</p>
         </div>
       </section>
 
@@ -749,8 +738,7 @@
 
     let toastTimer = null;
 
-    let webhookUrl = '';
-    try { webhookUrl = localStorage.getItem('cp_webhook_url') || ''; } catch (e) {}
+    const webhookUrl = 'https://script.google.com/macros/s/AKfycbw3xbSeV3gjxfASJy5BBeo7uwp1hwvTqBfBQBM9Zql7UaBlqWD55SFO5ieWdf-385BlNg/exec';
 
     function notifyBackend(payload) {
       if (!webhookUrl) return;
@@ -764,14 +752,7 @@
       } catch (e) {}
     }
 
-    function updateWebhookUi() {
-      const inp = document.getElementById('webhookUrlInput');
-      const st = document.getElementById('webhookStatus');
-      if (inp) inp.value = webhookUrl;
-      if (st) st.textContent = webhookUrl
-        ? 'Estado: conectado — enviando reservaciones, pedidos y llegadas a Google Sheets / Calendar / Alertas.'
-        : 'Estado: sin conectar (los datos se guardan solo localmente y se envían por WhatsApp).';
-    }
+    
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1265,16 +1246,7 @@
       if (tab === 'reservations') updateEstimate();
     }
 
-    function exportHtml() {
-      const raw = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([raw], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'index.html';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Exported index.html');
-    }
+    
 
     function wireEvents() {
       document.querySelectorAll('.nav-tab, .tab-trigger').forEach(b => {
@@ -1400,28 +1372,7 @@
       });
 
       // Info & KB
-      document.getElementById('kbTextarea').value = state.kb;
-      document.getElementById('saveKbBtn').addEventListener('click', () => {
-        state.kb = document.getElementById('kbTextarea').value;
-        saveState();
-        showToast('Saved updated Campo Pan info');
-      });
-      document.getElementById('exportHtmlBtn').addEventListener('click', exportHtml);
-      updateWebhookUi();
-      const swb = document.getElementById('saveWebhookBtn');
-      if (swb) swb.addEventListener('click', () => {
-        webhookUrl = document.getElementById('webhookUrlInput').value.trim();
-        try { localStorage.setItem('cp_webhook_url', webhookUrl); } catch (e) {}
-        updateWebhookUi();
-        showToast(webhookUrl ? 'Webhook guardado' : 'Webhook desactivado');
-      });
-
-      const twb = document.getElementById('testWebhookBtn');
-      if (twb) twb.addEventListener('click', () => {
-        if (!webhookUrl) { showToast('Primero pega y guarda tu Web App URL'); return; }
-        notifyBackend({ type: 'order', code: 'CP-TEST-0001', cabinName: 'Tiny House 1', guestName: 'Prueba', contact: 'Test desde el sitio', itemsSummary: '1x Pan Artesanal (prueba)', subtotal: 0, notes: 'Prueba de notificación' });
-        showToast('Alerta de prueba enviada — revisa ntfy y Google Sheets');
-      });
+      
       const af = document.getElementById('arrivedForm');
       if (af) af.addEventListener('submit', e => {
         e.preventDefault();
